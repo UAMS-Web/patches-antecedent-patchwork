@@ -1,4 +1,4 @@
-# Contributing to patches-patchwork
+# Contributing to patches-antecedent-patchwork
 
 <!-- uams-claude-skills:begin -->
 ## Branches and environments

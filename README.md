@@ -1,4 +1,4 @@
-# uams-web/patches-patchwork
+# uams-web/patches-antecedent-patchwork
 
 Patches that UAMS-Web repositories apply to [`antecedent/patchwork`](https://github.com/antecedent/patchwork) with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x. One package replaces the copies each repository carried, so a patch is changed once and retires everywhere in one release.
 
@@ -10,19 +10,19 @@ This package is read from GitHub with a `vcs` repository, not from Packagist. Th
 
 ```json
 "repositories": [
-  { "type": "vcs", "url": "https://github.com/UAMS-Web/patches-patchwork.git" }
+  { "type": "vcs", "url": "https://github.com/UAMS-Web/patches-antecedent-patchwork.git" }
 ]
 ```
 
 An application requires it in `require` (the plugin applies a dependency's patches only from `packages` in `composer.lock`):
 
 ```bash
-composer require --no-plugins uams-web/patches-patchwork:^1.0
+composer require --no-plugins uams-web/patches-antecedent-patchwork:^1.0
 ```
 
 A package that another repository installs requires it with `--dev` and lists the patch files in its own root `patches.json`. The full procedure, including `composer patches-relock` and `composer patches-repatch`, is the `upstream-patch-lifecycle` skill's *Moving a consumer to the package*.
 
-Patch paths are relative to the consumer's root and start `vendor/uams-web/patches-patchwork/patches/`, so a consumer with a non-default `vendor-dir` is not covered.
+Patch paths are relative to the consumer's root and start `vendor/uams-web/patches-antecedent-patchwork/patches/`, so a consumer with a non-default `vendor-dir` is not covered.
 
 ## Patches
 
@@ -32,7 +32,7 @@ The patches it carried before `2.2.6` are retired: that release ships both upstr
 
 A consumer adopts the release that moves the pin to `2.2.6` and drops any entry it lists for a retired patch file. Removing the package from a consumer is the `upstream-patch-lifecycle` skill's job.
 
-The [wiki](https://github.com/UAMS-Web/patches-patchwork/wiki) documents using the package and changing it.
+The [wiki](https://github.com/UAMS-Web/patches-antecedent-patchwork/wiki) documents using the package and changing it.
 
 ## Versioning
 

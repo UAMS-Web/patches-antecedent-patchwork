@@ -22,6 +22,6 @@
 
 **Symptom:** a patch path is reported missing.
 
-**Cause:** patch paths start `vendor/uams-web/patches-patchwork/patches/`, which assumes the default `vendor-dir`.
+**Cause:** patch paths start `vendor/uams-web/patches-antecedent-patchwork/patches/`, which assumes the default `vendor-dir`.
 
 **Fix:** none in this package. A consumer with another `vendor-dir` is not covered.

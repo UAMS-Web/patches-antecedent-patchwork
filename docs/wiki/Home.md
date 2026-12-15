@@ -1,4 +1,4 @@
-This wiki documents `uams-web/patches-patchwork`, the Composer package that carries the patches UAMS-Web repositories apply to `antecedent/patchwork`. The [README](https://github.com/UAMS-Web/patches-patchwork#readme) keeps the overview and the install steps; the wiki holds the rest.
+This wiki documents `uams-web/patches-antecedent-patchwork`, the Composer package that carries the patches UAMS-Web repositories apply to `antecedent/patchwork`. The [README](https://github.com/UAMS-Web/patches-antecedent-patchwork#readme) keeps the overview and the install steps; the wiki holds the rest.
 
 **Getting started**
 

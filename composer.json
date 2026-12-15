@@ -1,5 +1,5 @@
 {
-  "name": "uams-web/patches-patchwork",
+  "name": "uams-web/patches-antecedent-patchwork",
   "description": "Patches UAMS-Web repositories apply to antecedent/patchwork",
   "type": "library",
   "require": {
@@ -11,8 +11,8 @@
     "patchwork"
   ],
   "support": {
-    "issues": "https://github.com/UAMS-Web/patches-patchwork/issues",
-    "source": "https://github.com/UAMS-Web/patches-patchwork"
+    "issues": "https://github.com/UAMS-Web/patches-antecedent-patchwork/issues",
+    "source": "https://github.com/UAMS-Web/patches-antecedent-patchwork"
   },
   "license": "MIT"
 }

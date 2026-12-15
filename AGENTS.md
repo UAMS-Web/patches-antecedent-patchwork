@@ -1,4 +1,4 @@
-# Agent instructions for patches-patchwork
+# Agent instructions for patches-antecedent-patchwork
 
 This file is the single source of agent instructions for this repository. Claude Code, Cursor and Codex all read it directly; there is no `CLAUDE.md`, because Claude Code reads `AGENTS.md` only when `CLAUDE.md` is absent. Put instructions here, never in a `CLAUDE.md`.
 

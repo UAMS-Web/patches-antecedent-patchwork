@@ -20,7 +20,12 @@ Patch paths are relative to the consumer's root and start `vendor/uams-web/patch
 
 ### Moving from `uams-web/patches-patchwork`
 
-The package was named `uams-web/patches-patchwork` when v1.2.0 and earlier were tagged. No version resolves under that name any more: `composer install` from an existing lock still works, and `composer update` of it fails. In the consumer, change the `require` or `require-dev` entry to `uams-web/patches-antecedent-patchwork` at `^1.2`, remove any `repositories` entry that points at this package, change or remove any path that starts `vendor/uams-web/patches-patchwork/` in `patches.json`, and update the lock files.
+The package was named `uams-web/patches-patchwork` when v1.2.0 and earlier were tagged. No version resolves under that name any more: `composer install` from an existing lock still works, and `composer update` of it fails. In the consumer:
+
+1. Change the `require` or `require-dev` entry to `uams-web/patches-antecedent-patchwork` at `^1.2`, and remove any `repositories` entry that points at this package.
+2. Remove every entry in `patches.json` whose path starts `vendor/uams-web/patches-patchwork/`. v1.2.0 carries no patches, so the same path under the new name would point at a file that does not exist.
+3. Update the lock: `composer update uams-web/patches-antecedent-patchwork antecedent/patchwork`. Both are named because v1.0.0 and v1.1.0 pinned `antecedent/patchwork` to `2.2.4`, and Composer otherwise keeps it there.
+4. Where the consumer has a `patches.lock.json`, run `composer patches-relock`, so the removed entries leave that file too.
 
 ## Patches
 

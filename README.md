@@ -40,7 +40,7 @@ The [wiki](https://github.com/UAMS-Web/patches-antecedent-patchwork/wiki) docume
 | A patch is added or retired, or the pin moves within the upstream major | minor |
 | The pin moves to a new upstream major | major |
 
-Retiring both patches and moving the pin from `2.2.4` to `2.2.6`, within the upstream major, is a minor release. So is the rename to `uams-web/patches-antecedent-patchwork` in v1.3.0, whose notes carry a breaking-change callout.
+Retiring both patches and moving the pin from `2.2.4` to `2.2.6`, within the upstream major, is a minor release.
 
 ## Verifying the set
 

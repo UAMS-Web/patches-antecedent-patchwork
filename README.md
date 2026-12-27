@@ -24,8 +24,9 @@ The package was named `uams-web/patches-patchwork` when v1.2.0 and earlier were 
 
 1. Change the `require` or `require-dev` entry to `uams-web/patches-antecedent-patchwork` at `^1.2`, and remove any `repositories` entry that points at this package.
 2. Remove every entry in `patches.json` whose path starts `vendor/uams-web/patches-patchwork/`. v1.2.0 carries no patches, so the same path under the new name would point at a file that does not exist.
-3. Update the lock: `composer update uams-web/patches-antecedent-patchwork antecedent/patchwork`. Both are named because v1.0.0 and v1.1.0 pinned `antecedent/patchwork` to `2.2.4`, and Composer otherwise keeps it there.
-4. Where the consumer has a `patches.lock.json`, run `composer patches-relock`, so the removed entries leave that file too.
+3. Update the lock without installing: `composer update --no-install uams-web/patches-antecedent-patchwork antecedent/patchwork`. Both are named because v1.0.0 and v1.1.0 pinned `antecedent/patchwork` to `2.2.4`, and Composer otherwise keeps it there.
+4. Where the consumer has a `patches.lock.json`, run `composer patches-relock`, so the removed entries leave that file before anything is installed. An install before this step tries to apply them and stops.
+5. Run `composer install`.
 
 ## Patches
 

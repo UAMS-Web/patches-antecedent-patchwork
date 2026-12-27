@@ -6,23 +6,27 @@ This package pins `antecedent/patchwork` to exactly `2.2.6`. It carries no patch
 
 ## Install
 
-This package is read from GitHub with a `vcs` repository, not from Packagist. The consumer's root `composer.json` lists it (Composer reads `repositories` only from the root project):
-
-```json
-"repositories": [
-  { "type": "vcs", "url": "https://github.com/UAMS-Web/patches-antecedent-patchwork.git" }
-]
-```
+This package is on [Packagist](https://packagist.org/packages/uams-web/patches-antecedent-patchwork), so a consumer needs no `repositories` entry for it.
 
 An application requires it in `require` (the plugin applies a dependency's patches only from `packages` in `composer.lock`):
 
 ```bash
-composer require --no-plugins uams-web/patches-antecedent-patchwork:^1.0
+composer require --no-plugins uams-web/patches-antecedent-patchwork:^1.2
 ```
 
 A package that another repository installs requires it with `--dev` and lists the patch files in its own root `patches.json`. The full procedure, including `composer patches-relock` and `composer patches-repatch`, is the `upstream-patch-lifecycle` skill's *Moving a consumer to the package*.
 
 Patch paths are relative to the consumer's root and start `vendor/uams-web/patches-antecedent-patchwork/patches/`, so a consumer with a non-default `vendor-dir` is not covered.
+
+### Moving from `uams-web/patches-patchwork`
+
+The package was named `uams-web/patches-patchwork` when v1.2.0 and earlier were tagged. No version resolves under that name any more: `composer install` from an existing lock still works, and `composer update` of it fails. In the consumer:
+
+1. Change the `require` or `require-dev` entry to `uams-web/patches-antecedent-patchwork` at `^1.2`, and remove any `repositories` entry that points at this package.
+2. Remove every entry in `patches.json` whose path starts `vendor/uams-web/patches-patchwork/`. v1.2.0 carries no patches, so the same path under the new name would point at a file that does not exist.
+3. Update the lock without installing: `composer update --no-install uams-web/patches-antecedent-patchwork antecedent/patchwork`. Both are named because v1.0.0 and v1.1.0 pinned `antecedent/patchwork` to `2.2.4`, and Composer otherwise keeps it there.
+4. Where the consumer has a `patches.lock.json`, run `composer patches-relock`, so the removed entries leave that file before anything is installed. An install before this step tries to apply them and stops.
+5. Run `composer install`.
 
 ## Patches
 

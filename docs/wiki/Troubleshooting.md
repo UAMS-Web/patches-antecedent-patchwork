@@ -1,6 +1,7 @@
 - [A patch does not apply](#a-patch-does-not-apply)
 - [The patches are not picked up from the package](#the-patches-are-not-picked-up-from-the-package)
 - [A non-default vendor directory](#a-non-default-vendor-directory)
+- [The old package name is not found](#the-old-package-name-is-not-found)
 
 ## A patch does not apply
 
@@ -25,3 +26,11 @@
 **Cause:** patch paths start `vendor/uams-web/patches-antecedent-patchwork/patches/`, which assumes the default `vendor-dir`.
 
 **Fix:** none in this package. A consumer with another `vendor-dir` is not covered.
+
+## The old package name is not found
+
+**Symptom:** `composer update` reports `uams-web/patches-patchwork` as "in the lock file but not in remote repositories".
+
+**Cause:** the package was renamed to `uams-web/patches-antecedent-patchwork`, and no version resolves under the old name. An install from an existing lock still works.
+
+**Fix:** switch the consumer to the new name, as the README's [Moving from `uams-web/patches-patchwork`](https://github.com/UAMS-Web/patches-antecedent-patchwork#moving-from-uams-webpatches-patchwork) describes.
